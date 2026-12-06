@@ -22,7 +22,15 @@ Modéliser la production d'un panneau photovoltaïque à Benguerir (Maroc) à pa
 À Benguerir, l'inclinaison de 30° maximise la production annuelle (746 kWh/an pour un panneau de 1,7 m²), soit un gain de 12,7 % par rapport à un panneau horizontal. La température des cellules réduit la production d'environ 9 %, un effet important dans ce climat chaud. Un panneau à plat produit plus en été, un panneau très incliné produit plus en hiver : 30° est le meilleur compromis annuel, proche de la latitude du site (32°).
 
 ## Validation
-Comparaison avec la production annuelle donnée par l'outil PVGIS (Grid-connected PV, 30°) : à compléter.
+Comparaison avec l'outil PVGIS (calcul PVcalc, 0,34 kWp, inclinaison 30°, orientation sud) :
+
+| Source | Production annuelle (kWh) |
+|--------|---------------------------|
+| Ce modèle (2020) | 746 |
+| PVGIS, pertes système 0 % | 712 |
+| PVGIS, pertes système 14 % (défaut) | 612 |
+
+À pertes équivalentes (0 %), mon modèle est supérieur de 4,8 % à PVGIS. Cet écart s'explique par l'utilisation d'une seule année de données (2020) au lieu d'une moyenne pluriannuelle, et par un modèle thermique simplifié. Avec les pertes système par défaut de PVGIS (14 %), la production est de 612 kWh/an, ce qui indique l'ordre de grandeur des pertes à ajouter pour un système réel.
 
 ## Limites et améliorations
 - Modèle simplifié (pas de pertes de câblage ni d'onduleur)
@@ -32,6 +40,7 @@ Comparaison avec la production annuelle donnée par l'outil PVGIS (Grid-connecte
 ```
 pip install requests pandas matplotlib
 python solaire.py
+python validation.py
 ```
 ## Auteur
 MADAHA LESLINE, UM6P, ingénierie physique
